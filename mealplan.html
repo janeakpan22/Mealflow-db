@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MealFlow - Meal Planner</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            margin: 40px;
+        }
+        h1 {
+            color: #e67e22;
+        }
+        .nav {
+            background-color: #e67e22;
+            padding: 10px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+        .meal-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .meal-card h3 {
+            color: #e67e22;
+            margin: 0;
+        }
+        .meal-card p {
+            color: #555;
+            margin: 5px 0;
+        }
+        .btn-remove {
+            background-color: #e74c3c;
+            color: white;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 13px;
+        }
+        .add-form {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        select {
+            padding: 8px;
+            margin: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .btn-add {
+            background-color: #e67e22;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <a href="/">🍽️ MealFlow</a>
+        <a href="/favorites">❤️ My Favorites</a>
+        <a href="/mealplan">📅 Meal Planner</a>
+        <a href="/logout">Logout ({{ session.username }})</a>
+    </div>
+    <h1>📅 My Weekly Meal Plan</h1>
+
+    <!-- Add Meal Form -->
+    <div class="add-form">
+        <h3>Add a Meal</h3>
+        <form method="POST" action="/add_meal">
+            <select name="recipe_id">
+                {% for recipe in recipes %}
+                <option value="{{ recipe[0] }}">{{ recipe[1] }}</option>
+                {% endfor %}
+            </select>
+            <select name="day_of_week" id="day_select">
+    <option>Monday</option>
+    <option>Tuesday</option>
+    <option>Wednesday</option>
+    <option>Thursday</option>
+    <option>Friday</option>
+    <option>Saturday</option>
+    <option>Sunday</option>
+</select>
+            <select name="meal_type">
+                <option>Breakfast</option>
+                <option>Lunch</option>
+                <option>Dinner</option>
+            </select>
+            <button type="submit" class="btn-add">➕ Add to Plan</button>
+        </form>
+    </div>
+
+    <!-- Meal Plan List -->
+    {% if meals %}
+        {% for meal in meals %}
+        <div class="meal-card">
+            <h3>{{ meal[1] }} — {{ meal[2] }}</h3>
+            <p>🍽️ {{ meal[3] }}</p>
+            <p>Prep: {{ meal[4] }} mins | Cook: {{ meal[5] }} mins</p>
+            <a href="/remove_meal/{{ meal[0] }}" class="btn-remove">🗑️ Remove</a>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>You haven't planned any meals yet! Use the form above to get started.</p>
+    {% endif %}
+    <script>
+    const daySelect = document.getElementById('day_select');
+    const savedDay = localStorage.getItem('selectedDay');
+    if (savedDay) {
+        daySelect.value = savedDay;
+    }
+    daySelect.addEventListener('change', function() {
+        localStorage.setItem('selectedDay', this.value);
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MealFlow</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            margin: 40px;
+        }
+        h1 {
+            color: #e67e22;
+        }
+        .recipe-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .recipe-card h3 {
+            color: #e67e22;
+            margin: 0;
+        }
+        .recipe-card h3 a {
+            color: #e67e22;
+            text-decoration: none;
+        }
+        .recipe-card h3 a:hover {
+            text-decoration: underline;
+        }
+        .recipe-card p {
+            color: #555;
+            margin: 5px 0;
+        }
+        .nav {
+            background-color: #e67e22;
+            padding: 10px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+        .btn {
+            background-color: #e67e22;
+            color: white;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <a href="/">🍽️ MealFlow</a>
+        {% if session.username %}
+            <a href="/favorites">❤️ My Favorites</a>
+            <a href="/mealplan">📅 Meal Planner</a>
+            <a href="/update_profile">👤 My Profile</a>
+<a href="/logout">Logout ({{ session.username }})</a>
+        {% else %}
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+        {% endif %}
+    </div>
+    <h1>Welcome to MealFlow!</h1>
+    <h2>Our Recipes</h2>
+    {% for recipe in recipes %}
+    <div class="recipe-card">
+        <h3><a href="/recipe/{{ recipe[0] }}">{{ recipe[1] }}</a></h3>
+        <p>{{ recipe[2] }}</p>
+        <p>Cuisine: {{ recipe[3] }} | Prep: {{ recipe[4] }} mins | Cook: {{ recipe[5] }} mins | Serves: {{ recipe[6] }}</p>
+        {% if session.username %}
+            <a href="/add_favorite/{{ recipe[0] }}" class="btn">❤️ Save to Favorites</a>
+        {% endif %}
+    </div>
+    {% endfor %}
+</body>
+</html>
